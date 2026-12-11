@@ -5,27 +5,31 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: apps/wasl_mobile } }
+    defaults:
+      run:
+        working-directory: apps/wasl_mobile
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
-      - name: Require generated platform folder
-        run: test -d android || (echo "Run scripts/bootstrap_mobile.sh and commit android/" && exit 1)
+      - name: Generate android/ if not committed
+        run: ../../scripts/ensure_platform.sh android
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      # NOTE: release signing is PENDING (needs your keystore in GitHub Secrets).
-      - run: |
-          flutter build apk --release \
-            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
-            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
-      - run: |
-          flutter build appbundle --release \
-            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
-            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+      # Release signing is PENDING (keystore must come from GitHub Secrets).
+      - name: Build APK
+        run: >
+          flutter build apk --release
+          --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
+          --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+      - name: Build AAB
+        run: >
+          flutter build appbundle --release
+          --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
+          --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: android-release

@@ -3,7 +3,9 @@ on: [push, pull_request]
 jobs:
   flutter:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: apps/wasl_mobile } }
+    defaults:
+      run:
+        working-directory: apps/wasl_mobile
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
