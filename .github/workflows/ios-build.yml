@@ -1,0 +1,26 @@
+name: ios-build
+on:
+  workflow_dispatch:
+  push: { tags: ["v*"] }
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: apps/wasl_mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Require generated platform folder
+        run: test -d ios || (echo "Run scripts/bootstrap_mobile.sh and commit ios/" && exit 1)
+      - run: flutter pub get
+      - run: flutter test
+      # Unsigned build only. IPA export is BLOCKED until Apple Developer
+      # certificates/profiles are provided via GitHub Secrets.
+      - run: |
+          flutter build ios --release --no-codesign \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-runner
+          path: apps/wasl_mobile/build/ios/iphoneos/Runner.app

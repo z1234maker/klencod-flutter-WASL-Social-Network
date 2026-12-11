@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "appName": "WASL",
+  "tagline": "Connect More. Experience More.",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign in",
+  "signUp": "Create account",
+  "signOut": "Sign out",
+  "welcomeUser": "Welcome, {name}",
+  "@welcomeUser": { "placeholders": { "name": { "type": "String" } } },
+  "setupTitle": "Backend not configured",
+  "setupBody": "Run the app with --dart-define=SUPABASE_URL=... and --dart-define=SUPABASE_ANON_KEY=... (see docs/deployment.md).",
+  "checkEmail": "Check your email to confirm your account, then sign in.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "fieldRequired": "This field is required",
+  "passwordTooShort": "Password must be at least 8 characters",
+  "language": "Language"
+}

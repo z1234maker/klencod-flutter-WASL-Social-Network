@@ -1,0 +1,18 @@
+{
+  "@@locale": "ar",
+  "appName": "وَصْل",
+  "tagline": "عالمك أقرب، وصوتك مسموع.",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "signIn": "تسجيل الدخول",
+  "signUp": "إنشاء حساب",
+  "signOut": "تسجيل الخروج",
+  "welcomeUser": "أهلاً، {name}",
+  "setupTitle": "الخادم غير مهيأ",
+  "setupBody": "شغّل التطبيق مع --dart-define=SUPABASE_URL=... و --dart-define=SUPABASE_ANON_KEY=... (راجع docs/deployment.md).",
+  "checkEmail": "تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.",
+  "errorGeneric": "حدث خطأ. حاول مرة أخرى.",
+  "fieldRequired": "هذا الحقل مطلوب",
+  "passwordTooShort": "يجب ألا تقل كلمة المرور عن 8 أحرف",
+  "language": "اللغة"
+}
